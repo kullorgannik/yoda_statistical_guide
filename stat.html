@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en>
+
+	<head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+        <script src="stat.js"></script>
+        <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
+        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"></script>
+        <link a href="stat.css"
+                type="text/css"
+                rel="stylesheet">
+
+        <title> Yoda statistical guide </title>
+
+    </head>
+
+    <div id="YodaDiv">
+        <img src="yoda.png" class="Yoda"/>
+    </div> 
+
+ 
+
+
+    <body>
+
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-4 col-sm-4 col-xs-12 straneNaslova" ></div><br><br>
+                <div class="col-md-4 col-sm-4 col-xs-12 naslov">Yoda statistical guide<br>
+                </div>     
+                <div class="col-md-4 col-sm-4 col-xs-12 straneNaslova"></div>                
+            </div>
+        </div>
+
+            <!--Dugme za pomoć-->
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-4 col-sm-4 col-xs-12"></div>
+                <div class="col-md-4 col-sm-4 col-xs-12"><br><br><br><br><br>
+                    <input type="button" class="btn btn-warning btn-circle "  id="help" onclick="window.open('https://www.youtube.com/watch?v=uhxtUt_-GyM&list=PL1328115D3D8A2566.html')" value="?">
+                </div>     
+                <div class="col-md-4 col-sm-4 col-xs-12"></div>                
+            </div>
+        </div>
+
+            <!-- Glavno pitanje -->
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-4 col-sm-4 col-xs-12"></div>
+                <div class="col-md-4 col-sm-4 col-xs-12 pocetnoPitanje" id="pitanje1">What do you want to do?<br>
+                    <input type="button" class="btn btn-success text-wrap" name=odg1 id="dugme" onclick="funkPitanje1(1)" value="Compare groups">
+                    <input type="button" class="btn btn-success text-wrap" name=odg1 id="dugme" onclick="funkPitanje1(2)" value="Correlate variables">
+                    <input type="button" class="btn btn-success text-wrap" name=odg1 id="dugme" onclick="funkPitanje1(3)" value="Predict from other variables">      
+                </div>     
+                <div class="col-md-4 col-sm-4 col-xs-12"></div>                
+            </div>
+        </div>
+
+
+        <!-- Razlike -->
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-4 col-sm-4 col-xs-12"></div>
+                <div class="col-md-4 col-sm-4 col-xs-12 pitanje" id="pitanje2">How many groups do you have?<br>
+                    <input type="button" class="btn btn-success" name=odg2 id="dugme" onclick="funkPitanje2(1)" value="One "> 
+                    <input type="button" class="btn btn-success" name=odg2 id="dugme" onclick="funkPitanje2(2)" value="Two"> 
+                    <input type="button" class="btn btn-success" name=odg2 id="dugme" onclick="funkPitanje2(3)" value="Three or more"> 
+                </div>
+                <div class="col-md-4 col-sm-4 col-xs-12"></div>                
+            </div>
+        </div>
+
+
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-4 col-sm-4 col-xs-12"></div>
+                <div class="col-md-4 col-sm-4 col-xs-12 pitanje" id="pitanje3">What type of variable you want to compare?<br>
+                    <input type="button" class="btn btn-success" name=odg3 id="dugme" onclick="funkPitanje3(1)" value="Nominal (Categorial)"> 
+                    <input type="button" class="btn btn-success" name=odg3 id="dugme" onclick="funkPitanje3(2)" value="Ordinal (Rang)">                
+                    <input type="button" class="btn btn-success" name=odg3 id="dugme" onclick="funkPitanje3(3)" value="Interval (Amount)"> 
+                    <input type="button" class="btn btn-success" name=odg3 id="dugme" onclick="funkPitanje3(4)" value="Racio (Scale)"> 
+                </div>
+                <div class="col-md-4 col-sm-4 col-xs-12"></div>                
+            </div>
+        </div>
+
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-4 col-sm-4 col-xs-12"></div>
+                <div class="col-md-4 col-sm-4 col-xs-12 pitanje" id="pitanje4">Is your variable normally distributed?<br>
+                    <input type="button" class="btn btn-success" name=odg4 id="dugme" onclick="funkPitanje4(1)" value="Yes">
+                    <input type="button" class="btn btn-success" name=odg4 id="dugme" onclick="funkPitanje4(2)" value="No">
+                </div>
+                <div class="col-md-4 col-sm-4 col-xs-12"></div>                
+            </div>
+        </div>
+
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-4 col-sm-4 col-xs-12"></div>
+                <div class="col-md-4 col-sm-4 col-xs-12 pitanje" id="pitanje5">Are your groups repetead measures/paired samples?<br>
+                    <input type="button" class="btn btn-success" name=odg5 id="dugme" onclick="funkPitanje5(1)" value="Yes">
+                    <input type="button" class="btn btn-success" name=odg5 id="dugme" onclick="funkPitanje5(2)" value="No">
+                </div>
+                <div class="col-md-4 col-sm-4 col-xs-12"></div>                
+            </div>
+        </div>
+
+
+
+        <!-- Korelacije -->
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-4 col-sm-4 col-xs-12"></div>
+                <div class="col-md-4 col-sm-4 col-xs-12 pitanje" id="pitanje6">What is the level of measurement is your first variable?<br> <!--prvo pitanje-->
+                    <input type="button" class="btn btn-success" name=odg6 id="dugme" onclick="funkPitanje6(1)" value="Nominal (Categorial)"> 
+                    <input type="button" class="btn btn-success" name=odg6 id="dugme" onclick="funkPitanje6(2)" value="Ordinal (Rang)">                
+                    <input type="button" class="btn btn-success" name=odg6 id="dugme" onclick="funkPitanje6(3)" value="Interval (Amount)"> 
+                    <input type="button" class="btn btn-success" name=odg6 id="dugme" onclick="funkPitanje6(4)" value="Racio (Scale)"> 
+                </div>
+                <div class="col-md-4 col-sm-4 col-xs-12"></div>                
+            </div>
+        </div>
+
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-4 col-sm-4 col-xs-12"></div>
+                <div class="col-md-4 col-sm-4 col-xs-12 pitanje" id="pitanje7">What is the level of measurement is your second variable?<br> <!--drugo pitanje-->
+                    <input type="button" class="btn btn-success" name=odg7 id="dugme" onclick="funkPitanje7(1)" value="Nominal (Categorial)">
+                    <input type="button" class="btn btn-success" name=odg7 id="dugme" onclick="funkPitanje7(2)" value="Ordinal (Rang)">                 
+                    <input type="button" class="btn btn-success" name=odg7 id="dugme" onclick="funkPitanje7(3)" value="Interval (Amount)">
+                    <input type="button" class="btn btn-success" name=odg7 id="dugme" onclick="funkPitanje7(4)" value="Racio (Scale)">
+                </div>
+                <div class="col-md-4 col-sm-4 col-xs-12"></div>                
+            </div>
+        </div>
+
+
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-4 col-sm-4 col-xs-12"></div>
+                <div class="col-md-4 col-sm-4 col-xs-12 pitanje" id="pitanje8">Are both of your variables normally distributed?<br> <!--trece pitanje-->
+                    <input type="button" class="btn btn-success" name=odg8 id="dugme" onclick="funkPitanje8(1)" value="Yes">
+                    <input type="button" class="btn btn-success" name=odg8 id="dugme" onclick="funkPitanje8(2)" value="No">
+                </div>
+                <div class="col-md-4 col-sm-4 col-xs-12"></div>                
+            </div>
+        </div>
+
+
+
+
+        <!-- Regresije  -->
+
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-4 col-sm-4 col-xs-12"></div>
+                <div class="col-md-4 col-sm-4 col-xs-12 pitanje" id="pitanje9">How many predictors do you have?<br>
+                    <input type="button" class="btn btn-success" name=odg9 id="dugme" onclick="funkPitanje9(1)" value="One">
+                    <input type="button" class="btn btn-success" name=odg9 id="dugme" onclick="funkPitanje9(2)" value="Two or more">
+                </div>
+                <div class="col-md-4 col-sm-4 col-xs-12"></div>                
+            </div>
+        </div>
+
+
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-4 col-sm-4 col-xs-12"></div>
+                <div class="col-md-4 col-sm-4 col-xs-12 pitanje" id="pitanje10">How many criterion variables you have?<br>
+                    <input type="button" class="btn btn-success" name=odg10 id="dugme" onclick="funkPitanje10(1)" value="One">
+                    <input type="button" class="btn btn-success" name=odg10 id="dugme" onclick="funkPitanje10(2)" value="Two or more"> 
+                </div>
+                <div class="col-md-4 col-sm-4 col-xs-12"></div>                
+            </div>
+        </div>
+
+
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-4 col-sm-4 col-xs-12"></div>
+                <div class="col-md-4 col-sm-4 col-xs-12 pitanje" id="pitanje11">What type of data is your criterion variable?<br>
+                    <input type="button" class="btn btn-success" name=odg11 id="dugme" onclick="funkPitanje11(1)" value="Discrete (Binominal)">
+                    <input type="button" class="btn btn-success" name=odg11 id="dugme" onclick="funkPitanje11(2)" value="Discrete (More than 2 categories)">
+                    <input type="button" class="btn btn-success" name=odg11 id="dugme" onclick="funkPitanje11(3)" value="Continuous">
+                </div>
+                <div class="col-md-4 col-sm-4 col-xs-12"></div>                
+            </div>
+        </div>
+
+
+
+
+
+        <!-- Dugmići -->
+
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-4 col-sm-4 col-xs-12"></div>
+                <div class="col-md-4 col-sm-4 col-xs-12 pitanje" id="done1"><br>
+                    <input type="button" class="btn btn-success" name=VasTest id="dugme" onclick="funkTestRazlike()" value="Done">
+                </div>
+                <div class="col-md-4 col-sm-4 col-xs-12"></div>                
+            </div>
+        </div>
+
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-4 col-sm-4 col-xs-12"></div>
+                <div class="col-md-4 col-sm-4 col-xs-12 pitanje" id="done2"><br> 
+                    <input type="button" class="btn btn-success" name=VasTest id="dugme" onclick="funkTestKorelacije()" value="Done">
+                </div>
+                <div class="col-md-4 col-sm-4 col-xs-12"></div>                
+            </div>
+        </div>
+
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-4 col-sm-4 col-xs-12"></div>
+                <div class="col-md-4 col-sm-4 col-xs-12 pitanje" id="done3"><br> 
+                    <input type="button" class="btn btn-success" name=VasTest id="dugme" onclick="funkTestRegresije()" value="Done">
+                </div>
+                <div class="col-md-4 col-sm-4 col-xs-12"></div>                
+            </div>
+        </div><br><br><br><br><br><br><br><br>
+
+
+
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-4 col-sm-4 col-xs-12"></div>
+                <div class="col-md-4 col-sm-4 col-xs-12" id="resetButtonDiv">
+                    <input type="button" class="btn btn-danger btn-lg resetButton" name=backReset value="Reset" onclick="window.location.reload();">                   
+                </div>
+                <div class="col-md-4 col-sm-4 col-xs-12"></div>                
+            </div>
+            </div>
+
+
+
+    </div>
+
+    </body>
